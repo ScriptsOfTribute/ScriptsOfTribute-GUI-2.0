@@ -3829,7 +3829,7 @@ MonoBehaviour:
   settingsPanel: {fileID: 767686341}
   creditsPanel: {fileID: 0}
   fadeDuration: 0.3
-  discordUrl: https://discord.gg/
+  discordUrl: https://discord.com/invite/RSZjNHuHGm
   githubUrl: https://github.com/ScriptsOfTribute
   websiteUrl: https://cog2025.inesc-id.pt/tales-of-tribute/
   esoHubUrl: https://eso-hub.com/en/tales-of-tribute-card-game

@@ -50,6 +50,7 @@ public class CardController : MonoBehaviour, IPointerClickHandler, IPointerExitH
             card.IsInZone(ZoneType.CooldownPile, ZoneSide.HumanPlayer) ||
             card.IsInZone(ZoneType.CooldownPile, ZoneSide.EnemyPlayer) ||
             card.IsInZone(ZoneType.DrawPile, ZoneSide.HumanPlayer) ||
+            card.IsInZone(ZoneType.Hand, ZoneSide.EnemyPlayer) ||
             card.IsInZone(ZoneType.DrawPile, ZoneSide.EnemyPlayer);
     }
 

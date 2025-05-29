@@ -269,13 +269,13 @@ MonoBehaviour:
   playerHandScale: 1
   playerPlayedScale: 0.8
   playerAgentScale: 0.8
-  enemyHandScale: 0.75
+  enemyHandScale: 0.73
   enemyPlayedScale: 0.6
   enemyAgentScale: 0.575
   _hpText: {fileID: 1132276403684690567}
   defaultPlayerRotation: 0
   defaultEnemyRotation: 180
-  scaleFactor: 1.5
+  scaleFactor: 1.75
   hoverSortingOrder: 100
 --- !u!210 &5714077870252626591
 SortingGroup:

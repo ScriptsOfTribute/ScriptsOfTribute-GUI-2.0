@@ -30,22 +30,26 @@ public class MoveCardCommand : VisualCommand
         else
         {
             Transform target = BoardManager.Instance.GetZoneTransform(_zone, _side);
-            var _sourceZoneType = BoardManager.Instance.GetCardObject(_cardId).GetComponent<Card>().ZoneType;
-            BoardManager.Instance.MoveCardToZone(_cardId, target, _zone, _side, () =>
+            if (BoardManager.Instance.HasCardObject(_cardId))
             {
-                if (_sourceZoneType == ZoneType.Agents || _zone == ZoneType.Agents)
-                    CardLayoutManager.Instance.ScheduleLayout(ZoneType.Agents, _side);
-                
-                if (_sourceZoneType == ZoneType.Hand || _zone == ZoneType.Hand)
-                    CardLayoutManager.Instance.ScheduleLayout(ZoneType.Hand, _side);
-            });
+                var _sourceZoneType = BoardManager.Instance.GetCardObject(_cardId).GetComponent<Card>().ZoneType;
+                BoardManager.Instance.MoveCardToZone(_cardId, target, _zone, _side, () =>
+                {
+                    if (_sourceZoneType == ZoneType.Agents || _zone == ZoneType.Agents)
+                        CardLayoutManager.Instance.ScheduleLayout(ZoneType.Agents, _side);
+                    
+                    if (_sourceZoneType == ZoneType.Hand || _zone == ZoneType.Hand)
+                        CardLayoutManager.Instance.ScheduleLayout(ZoneType.Hand, _side);
+                });
 
-            if ((_sourceZoneType == ZoneType.DrawPile && _zone == ZoneType.Hand) ||
-                    (_sourceZoneType == ZoneType.PlayedPile && _zone == ZoneType.CooldownPile))
-                AudioManager.Instance.PlayCardDrawSfx();
-            else if (_sourceZoneType == ZoneType.Hand && (_zone == ZoneType.Agents || _zone == ZoneType.PlayedPile))
-                AudioManager.Instance.PlayCardPlaySfx();
-            yield return new WaitForSeconds(0.15f);
+                if ((_sourceZoneType == ZoneType.DrawPile && _zone == ZoneType.Hand) ||
+                        (_sourceZoneType == ZoneType.PlayedPile && _zone == ZoneType.CooldownPile))
+                    AudioManager.Instance.PlayCardDrawSfx();
+                else if (_sourceZoneType == ZoneType.Hand && (_zone == ZoneType.Agents || _zone == ZoneType.PlayedPile))
+                    AudioManager.Instance.PlayCardPlaySfx();
+                yield return new WaitForSeconds(0.15f);
+            }
+            yield return null;
         }
     }
 }

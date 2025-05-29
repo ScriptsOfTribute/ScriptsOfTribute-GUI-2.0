@@ -28,11 +28,11 @@ public class EffectChoicePanelController : MonoBehaviour
 
     void Update()
     {
-        if (Input.GetKeyDown(KeyCode.Space))
+        if (Input.GetKeyDown(KeyCode.H))
         {
             StartFade(false);
         }
-        else if (Input.GetKeyUp(KeyCode.Space))
+        else if (Input.GetKeyUp(KeyCode.H))
         {
             StartFade(true);
         }
@@ -80,7 +80,7 @@ public class EffectChoicePanelController : MonoBehaviour
             var controller = btn.GetComponent<EffectChoiceButton>();
             controller.Initialize(effect, OnEffectClicked);
         }
-
+        UIManager.Instance.ShowHint(this, "Hold [H] to hide");
         effectChoicePanel.SetActive(true);
     }
 
@@ -92,6 +92,7 @@ public class EffectChoicePanelController : MonoBehaviour
 
     public void HideEffectChoice()
     {
+        UIManager.Instance.HideHint(this);
         effectChoicePanel.SetActive(false);
     }
 

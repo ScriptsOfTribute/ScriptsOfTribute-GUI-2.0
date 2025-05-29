@@ -20,7 +20,7 @@ public class CardLayoutBehaviour : MonoBehaviour, IPointerEnterHandler, IPointer
     [SerializeField] private float defaultPlayerRotation = 0f;
     [SerializeField] private float defaultEnemyRotation = 180f;
 
-    [SerializeField] private float scaleFactor = 1.5f;
+    [SerializeField] private float scaleFactor = 1.85f;
     [SerializeField] private int hoverSortingOrder = 100;
 
     private SortingGroup sortingGroup;
@@ -80,19 +80,18 @@ public class CardLayoutBehaviour : MonoBehaviour, IPointerEnterHandler, IPointer
     public void OnPointerEnter(PointerEventData eventData)
     {
         if (_isHovered || _card.IsAnimating()) return;
-
         _isHovered = true;
         LeanTween.scale(gameObject, transform.localScale * scaleFactor, 0.1f); 
         if (_card.IsInPlayerHand())
         {
             transform.localRotation = Quaternion.identity;
-            Vector3 raised = _card.GetLayoutPosition() + new Vector3(0, 0.5f, 0);
+            Vector3 raised = _card.GetLayoutPosition() + new Vector3(0, 1.0f, 0);
             LeanTween.moveLocal(gameObject, raised, 0.1f);
         }
         else if (_card.IsInEnemyHand())
         {
             transform.localRotation = Quaternion.identity;
-            Vector3 raised = _card.GetLayoutPosition() - new Vector3(0, 0.5f, 0);
+            Vector3 raised = _card.GetLayoutPosition() - new Vector3(0, 1.0f, 0);
             LeanTween.moveLocal(gameObject, raised, 0.1f);
         }
         SetSortingLayer("CardHover");

@@ -339,6 +339,8 @@ public class GameManager : MonoBehaviour
         var followUp = _soTGameManager.GetPendingChoice().ChoiceFollowUp;
         if (followUp == ChoiceFollowUp.DESTROY_CARDS || followUp == ChoiceFollowUp.COMPLETE_TREASURY || followUp == ChoiceFollowUp.COMPLETE_HLAALU)
         {
+            if (selectedCards.Count > 0)
+                Debug.Log($"Destroyed {selectedCards[0].Name} ({selectedCards[0].UniqueId.Value})");
             BoardManager.Instance.DestroyCards(selectedCards);
         }
         var result = _soTGameManager.MakeChoice(selectedCards);
@@ -392,8 +394,9 @@ public class GameManager : MonoBehaviour
         {
             Debug.LogError($"Engine refused {triggeringMove}, even though we thought its legal!");
         }
-
-        _uiManager.HandleEndGame(end, _soTGameManager.GetCurrentGameState());
+        var gameState = _soTGameManager.GetCurrentGameState();
+        _uiManager.HandleEndGame(end, gameState);
+        StartCoroutine(_aiManager.GameEndCoroutine(end, gameState));
     }
 
     private IEnumerator ShowStartOfHumanTurnRoutine()
