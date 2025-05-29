@@ -801,7 +801,7 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: 
   zoneSide: 2
-  pileType: 3
+  pileType: 0
 --- !u!1 &41096390
 GameObject:
   m_ObjectHideFlags: 0
@@ -1027,7 +1027,7 @@ Transform:
   m_GameObject: {fileID: 74234671}
   serializedVersion: 2
   m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
-  m_LocalPosition: {x: 0, y: -0.767, z: 0}
+  m_LocalPosition: {x: 0, y: -0.919, z: 0}
   m_LocalScale: {x: 1, y: 1, z: 1}
   m_ConstrainProportionsScale: 0
   m_Children: []
@@ -7598,10 +7598,10 @@ MonoBehaviour:
     Icon: {fileID: 21300000, guid: dd2263f365ac0e646a4a3104fa74d6c7, type: 3}
   BasicEffectPrefab: {fileID: 4022006857458860839, guid: fbf820b91709c384f9117cefb5541995, type: 3}
   ComboEffectPrefab: {fileID: 4022006857458860839, guid: caa87b6d85c876749adb30cd98bdbf4e, type: 3}
-  CardScale: 0.11
+  CardScale: 0.13
   deckScaleOverrides:
   - Deck: 8
-    Scale: 0.125
+    Scale: 0.14
 --- !u!4 &742084262
 Transform:
   m_ObjectHideFlags: 0

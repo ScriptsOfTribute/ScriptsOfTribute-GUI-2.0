@@ -472,17 +472,28 @@ namespace Bots
                 double maks = 0;
                 double min = 1;
                 double cur = 0;
+                bool any = false;
+
                 for (int i = 0; i < noOfRoots; i++)
                 {
-                    double score = roots[i]!.children[j].Item1!.score;
+                    var child = roots[i]!.children[j].Item1;
+                    if (child is null)
+                        continue;
+
+                    any = true;
+                    double score = child.score;
                     cur += score;
                     min = Math.Min(min, score);
                     maks = Math.Max(maks, score);
                 }
+
+                if (!any) continue;
+
                 if (noOfRoots >= 4)
                 {
                     cur -= maks + min;
                 }
+
                 if (cur > val)
                 {
                     val = cur;
@@ -493,7 +504,11 @@ namespace Bots
             move = roots[0]!.children[idx].Item2;
             for (int i = 0; i < noOfRoots; i++)
             {
-                roots[i] = roots[i]!.children[idx].Item1;
+                var next = roots[i]!.children[idx].Item1;
+                if (next is not null)
+                    roots[i] = next;
+                else
+                    roots[i] = null;
             }
 
             foreach (Move mv in possibleMoves)

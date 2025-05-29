@@ -39,6 +39,7 @@ public class AIManager : MonoBehaviour
         _aiPlayer = botId;
         _bot.Id = botId;
         BotInitialized = true;
+        BotIsPlaying = false;
         try
         {
             _bot.PregamePrepare();
@@ -248,6 +249,7 @@ public class AIManager : MonoBehaviour
             {
                 botException = e;
                 Debug.LogError($"AI.Play crash: {e.Message}");
+                move = Move.EndTurn();
             }
             finally
             {
@@ -307,6 +309,8 @@ public class AIManager : MonoBehaviour
         {
             yield return null;
         }
+        BotIsPlaying = false;
+        yield return null;
     }
 
     public AI CreateBotByType(BotType botType)

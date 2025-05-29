@@ -107,6 +107,8 @@ public class UIManager : MonoBehaviour
 
     public void ShowPatronDraft(List<PatronId> patrons)
     {
+        autoPlayAIToggle.isOn = false;
+        OnAutoPlayAIToggleChanged();
         if (!GameSetupManager.Instance.IsBotDebugMode)
             botLogPanel.gameObject.SetActive(false);
         patronSelectionPanel.ShowPatronDraft(patrons);

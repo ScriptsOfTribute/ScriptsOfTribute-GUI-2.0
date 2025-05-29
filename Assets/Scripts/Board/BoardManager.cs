@@ -356,15 +356,15 @@ public class BoardManager : MonoBehaviour
     {
         yield return new WaitForSeconds(0.7f);
 
-        SerializedPlayer p1 = GameManager.Instance.IsHumanPlayersTurn ? state.CurrentPlayer : state.EnemyPlayer;
-        SerializedPlayer p2 = GameManager.Instance.IsHumanPlayersTurn ? state.EnemyPlayer : state.CurrentPlayer;
+        SerializedPlayer player = GameManager.Instance.IsHumanPlayersTurn ? state.CurrentPlayer : state.EnemyPlayer;
+        SerializedPlayer enemy = GameManager.Instance.IsHumanPlayersTurn ? state.EnemyPlayer : state.CurrentPlayer;
 
-        foreach (Transform child in enemyAgents)
+        foreach (Transform child in playerAgents)
         {
             Card card = child.GetComponent<Card>();
             if (card != null)
             {
-                var matching = p1.Agents.FirstOrDefault(agent => agent.RepresentingCard == card.GetCard());
+                var matching = player.Agents.FirstOrDefault(agent => agent.RepresentingCard == card.GetCard());
                 if (matching != null)
                 {
                     card.UpdateAgentHealth(matching);
@@ -378,7 +378,7 @@ public class BoardManager : MonoBehaviour
             Card card = child.GetComponent<Card>();
             if (card != null)
             {
-                var matching = p2.Agents.FirstOrDefault(agent => agent.RepresentingCard == card.GetCard());
+                var matching = enemy.Agents.FirstOrDefault(agent => agent.RepresentingCard == card.GetCard());
                 if (matching != null)
                 {
                     card.UpdateAgentHealth(matching);

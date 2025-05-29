@@ -90,7 +90,7 @@ SpriteRenderer:
   m_Size: {x: 11.4, y: 20.48}
   m_AdaptiveModeThreshold: 0.5
   m_SpriteTileMode: 0
-  m_WasSpriteAssigned: 1
+  m_WasSpriteAssigned: 0
   m_MaskInteraction: 0
   m_SpriteSortPoint: 0
 --- !u!114 &3667011385853856298
@@ -208,7 +208,7 @@ MonoBehaviour:
   _hpText: {fileID: 1132276403684690567}
   defaultPlayerRotation: 0
   defaultEnemyRotation: 180
-  scaleFactor: 1.5
+  scaleFactor: 1.95
   hoverSortingOrder: 100
 --- !u!1 &6653914280726044977
 GameObject:

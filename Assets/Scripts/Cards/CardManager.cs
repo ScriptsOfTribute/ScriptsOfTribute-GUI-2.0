@@ -75,11 +75,15 @@ public class CardManager : MonoBehaviour
 
     private void ConfigureCard(GameObject cardObject, UniqueCard cardData)
     {
+        
         var nameText = cardObject.transform.Find("Name").GetComponent<TextMeshPro>();
         var costText = cardObject.transform.Find("Cost").GetComponent<TextMeshPro>();
         var hpText = cardObject.transform.Find("HP").GetComponent<TextMeshPro>();
 
-        nameText.text = cardData.Name;
+        if (cardData.CommonId != CardId.BEWILDERMENT)
+            nameText.text = cardData.Name;
+        else
+            nameText.text = "";
         costText.text = cardData.Cost > 0 ? cardData.Cost.ToString() : "";
         hpText.text = cardData.HP > 0 ? cardData.HP.ToString() : "";
         cardObject.GetComponent<SpriteRenderer>().sprite = CardUtils.LoadCardSprite(cardData.Deck, cardData.CommonId);
