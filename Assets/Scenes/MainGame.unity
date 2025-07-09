@@ -5194,7 +5194,7 @@ MonoBehaviour:
   m_OnClick:
     m_PersistentCalls:
       m_Calls:
-      - m_Target: {fileID: 0}
+      - m_Target: {fileID: 1009743185}
         m_TargetAssemblyTypeName: SettingsUI, Assembly-CSharp
         m_MethodName: OnResolutionLeft
         m_Mode: 1
@@ -10286,7 +10286,7 @@ MonoBehaviour:
   m_OnClick:
     m_PersistentCalls:
       m_Calls:
-      - m_Target: {fileID: 0}
+      - m_Target: {fileID: 1009743185}
         m_TargetAssemblyTypeName: SettingsUI, Assembly-CSharp
         m_MethodName: OnResolutionRight
         m_Mode: 1
@@ -11231,7 +11231,7 @@ MonoBehaviour:
   m_OnClick:
     m_PersistentCalls:
       m_Calls:
-      - m_Target: {fileID: 0}
+      - m_Target: {fileID: 1009743185}
         m_TargetAssemblyTypeName: SettingsUI, Assembly-CSharp
         m_MethodName: OnScreenModeRight
         m_Mode: 1
@@ -18618,7 +18618,7 @@ MonoBehaviour:
   m_OnClick:
     m_PersistentCalls:
       m_Calls:
-      - m_Target: {fileID: 0}
+      - m_Target: {fileID: 1009743185}
         m_TargetAssemblyTypeName: SettingsUI, Assembly-CSharp
         m_MethodName: OnScreenModeLeft
         m_Mode: 1
