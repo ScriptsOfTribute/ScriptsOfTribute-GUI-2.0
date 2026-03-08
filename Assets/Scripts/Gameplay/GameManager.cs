@@ -1,10 +1,10 @@
-using UnityEngine;
+﻿using UnityEngine;
 using ScriptsOfTribute;
 using ScriptsOfTribute.Board.Cards;
 using ScriptsOfTribute.Board;
 using System.Collections;
-using Bots;
 using ScriptsOfTribute.AI;
+using ScriptsOfTribute.AI.BestMCTS3;
 using System.Collections.Generic;
 using System.Linq;
 using ScriptsOfTribute.Serializers;
@@ -21,7 +21,7 @@ public class GameManager : MonoBehaviour
 
     [SerializeField] private PlayerEnum CurrentTurn = PlayerEnum.NO_PLAYER_SELECTED;
     [SerializeField] public PlayerEnum HumanPlayer = PlayerEnum.PLAYER1;
-    [SerializeField] public PlayerEnum AIPlayer => HumanPlayer == PlayerEnum.PLAYER1 ? PlayerEnum.PLAYER2 : PlayerEnum.PLAYER1;
+    public PlayerEnum AIPlayer => HumanPlayer == PlayerEnum.PLAYER1 ? PlayerEnum.PLAYER2 : PlayerEnum.PLAYER1;
 
     [Header("Debug mode")]
     [SerializeField] private bool debugMode = false;
@@ -505,3 +505,4 @@ public class GameManager : MonoBehaviour
         return card;
     }
 }
+

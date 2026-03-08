@@ -248,7 +248,11 @@ TextureImporter:
     secondaryTextures: []
     spriteCustomMetadata:
       entries: []
-    nameFileIdTable: {}
+    nameFileIdTable:
+      Heal_icon_0: -3503114088419529566
+      Heal_icon_1: 3410591066827248285
+      Heal_icon_2: 1581336810140670581
+      Heal_icon_3: 7440820499337046286
   mipmapLimitGroupName: 
   pSDRemoveMatte: 0
   userData: 

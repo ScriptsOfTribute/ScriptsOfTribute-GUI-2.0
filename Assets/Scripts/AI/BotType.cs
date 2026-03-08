@@ -8,6 +8,7 @@ public enum BotType
     Akame,
     GrpcBot,
     BestMCTS3,
-    HQL_BOT,
+    SakkirinaSolo,
+    HQL_Plus_BOT,
     SOISMCTS,
 }

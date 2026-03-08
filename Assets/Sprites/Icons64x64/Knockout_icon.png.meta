@@ -173,7 +173,8 @@ TextureImporter:
     secondaryTextures: []
     spriteCustomMetadata:
       entries: []
-    nameFileIdTable: {}
+    nameFileIdTable:
+      Knockout_icon_0: -3994876811158934564
   mipmapLimitGroupName: 
   pSDRemoveMatte: 0
   userData: 

@@ -173,7 +173,8 @@ TextureImporter:
     secondaryTextures: []
     spriteCustomMetadata:
       entries: []
-    nameFileIdTable: {}
+    nameFileIdTable:
+      Destroy_icon_0: -1867533802262646967
   mipmapLimitGroupName: 
   pSDRemoveMatte: 0
   userData: 
