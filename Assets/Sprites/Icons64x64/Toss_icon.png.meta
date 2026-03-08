@@ -173,7 +173,8 @@ TextureImporter:
     secondaryTextures: []
     spriteCustomMetadata:
       entries: []
-    nameFileIdTable: {}
+    nameFileIdTable:
+      Toss_icon_0: -8265640720795385234
   mipmapLimitGroupName: 
   pSDRemoveMatte: 0
   userData: 

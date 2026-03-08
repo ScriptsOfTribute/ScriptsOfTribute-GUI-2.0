@@ -1,4 +1,4 @@
-using System;
+﻿using System;
 using System.Collections;
 using System.Collections.Generic;
 using UnityEngine;
@@ -6,8 +6,11 @@ using ScriptsOfTribute;
 using ScriptsOfTribute.Board;
 using ScriptsOfTribute.AI;
 using ScriptsOfTribute.Serializers;
-using Bots;
+using ScriptsOfTribute.AI.BestMCTS3;
+using ScriptsOfTribute.AI.SakkirinaSolo;
+using ScriptsOfTribute.AI.HQL_Plus_BOT;
 using UnityBots;
+using Bots;
 
 public class AIManager : MonoBehaviour
 {
@@ -212,7 +215,7 @@ public class AIManager : MonoBehaviour
             while(completedActionProcessor.IsBusy)
             {
                 // Debug.Log("Kolejka wisi");
-                // Debug.Log($"W kolejce jest {completedActionProcessor.ElementsInQueue} elementów");
+                // Debug.Log($"W kolejce jest {completedActionProcessor.ElementsInQueue} elementĂłw");
                 yield return null;
             }
             yield return new WaitForSeconds(0.3f);
@@ -269,7 +272,7 @@ public class AIManager : MonoBehaviour
 
         if (!finished)
         {
-            Debug.LogWarning("AI bot przekroczył limit czasu – kończę grę jako timeout.");
+            Debug.LogWarning("AI bot przekroczyĹ‚ limit czasu â€“ koĹ„czÄ™ grÄ™ jako timeout.");
             EndGameState timeoutState = new EndGameState(GameManager.Instance.HumanPlayer, GameEndReason.TURN_TIMEOUT, "Bot timed out");
             GameManager.Instance.HandleEndGame(timeoutState, null);
             StopAllCoroutines();
@@ -333,8 +336,10 @@ public class AIManager : MonoBehaviour
                 return new GrpcBotAI();
             case BotType.BestMCTS3:
                 return new BestMCTS3();
-            case BotType.SOISMCTS:
-                return new SOISMCTS.SOISMCTS();
+            case BotType.SakkirinaSolo:
+                return new SakkirinaSolo();
+            case BotType.HQL_Plus_BOT:
+                return new HQL_Plus_BOT();
             default:
                 Debug.LogWarning($"Unknown BotType {botType}. Falling back to MaxPrestigeBot.");
                 return new MaxPrestigeBot();
@@ -372,3 +377,4 @@ public class AIManager : MonoBehaviour
     }
 
 }
+

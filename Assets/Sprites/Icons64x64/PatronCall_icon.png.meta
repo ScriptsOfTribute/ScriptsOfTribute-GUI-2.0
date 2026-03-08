@@ -173,7 +173,8 @@ TextureImporter:
     secondaryTextures: []
     spriteCustomMetadata:
       entries: []
-    nameFileIdTable: {}
+    nameFileIdTable:
+      PatronCall_icon_0: 133521464265647546
   mipmapLimitGroupName: 
   pSDRemoveMatte: 0
   userData: 

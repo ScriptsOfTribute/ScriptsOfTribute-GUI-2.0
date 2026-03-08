@@ -173,7 +173,8 @@ TextureImporter:
     secondaryTextures: []
     spriteCustomMetadata:
       entries: []
-    nameFileIdTable: {}
+    nameFileIdTable:
+      Prestige_icon_0: -4209519694983234405
   mipmapLimitGroupName: 
   pSDRemoveMatte: 0
   userData: 

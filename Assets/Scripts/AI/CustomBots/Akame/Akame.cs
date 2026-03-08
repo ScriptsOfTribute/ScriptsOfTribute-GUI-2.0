@@ -1,7 +1,6 @@
-using System;
+﻿using System;
 using System.Collections.Generic;
 using System.Linq;
-using Bots;
 using ScriptsOfTribute;
 using ScriptsOfTribute.AI;
 using ScriptsOfTribute.Board;
@@ -79,7 +78,7 @@ namespace UnityBots
                     return move;
                 }
             }
-            var randomMove = possibleMoves.PickRandom(rng);
+            var randomMove = possibleMoves[rng.Next() % possibleMoves.Count];
             Log($"Picking move {randomMove}");
             return randomMove;
         }
@@ -168,3 +167,4 @@ namespace UnityBots
         }
     }
 }
+

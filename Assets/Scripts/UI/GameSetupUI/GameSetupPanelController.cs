@@ -1,7 +1,10 @@
-using UnityEngine;
+﻿using UnityEngine;
 using UnityEngine.UI;
 using TMPro;
 using System.Collections.Generic;
+using ScriptsOfTribute.AI.BestMCTS3;
+using ScriptsOfTribute.AI.SakkirinaSolo;
+using ScriptsOfTribute.AI.HQL_Plus_BOT;
 using Bots;
 using System.IO;
 using System.Reflection;
@@ -47,7 +50,8 @@ public class GameSetupPanelController : MonoBehaviour
 
     [Header("Built-in bots")]
     [SerializeField] private Sprite bestMCTS3AvatarSprite;
-    [SerializeField] private Sprite SOISMCTSAvatarSprite;
+    [SerializeField] private Sprite sakkirinaSoloAvatarSprite;
+    [SerializeField] private Sprite hqlPlusBotAvatarSprite;
     [SerializeField] private Sprite maxPrestigeBotAvatarSprite;
 
     [Header("Side selection")]
@@ -79,27 +83,27 @@ public class GameSetupPanelController : MonoBehaviour
         {
             new BotData
             {
+                Name = "Sakkirina",
+                ShortDescription = "IEEE CoG 2025 winner",
+                LongDescription = "Authored by ...",
+                Avatar = sakkirinaSoloAvatarSprite,
+                AIClass = typeof(SakkirinaSolo)
+            },
+            new BotData
+            {
+                Name = "HQL Plus",
+                ShortDescription = "IEEE CoG 2025 2nd place",
+                LongDescription = "Authored by ...",
+                Avatar = hqlPlusBotAvatarSprite,
+                AIClass = typeof(HQL_Plus_BOT)
+            },
+            new BotData
+            {
                 Name = "BestMCTS3",
-                ShortDescription = "IEEE CoG 2024 winner",
+                ShortDescription = "IEEE CoG 2025 3rd place",
                 LongDescription = "Authored by ...",
                 Avatar = bestMCTS3AvatarSprite,
                 AIClass = typeof(BestMCTS3)
-            },
-            new BotData
-            {
-                Name = "SOISMCTS",
-                ShortDescription = "IEEE CoG 2024 3rd place",
-                LongDescription = "Authored by ...",
-                Avatar = SOISMCTSAvatarSprite,
-                AIClass = typeof(SOISMCTS.SOISMCTS)
-            },
-            new BotData
-            {
-                Name = "Basic bot",
-                ShortDescription = "Simple agent, low level",
-                LongDescription = "Based on simple heuristic and search on depth of 2",
-                Avatar = maxPrestigeBotAvatarSprite,
-                AIClass = typeof(MaxPrestigeBot)
             },
             new BotData
             {
@@ -108,6 +112,14 @@ public class GameSetupPanelController : MonoBehaviour
                 LongDescription = "Remember to run separate process with the bot on ports 50000/49000",
                 Avatar = null,
                 AIClass = typeof(GrpcBotAI)
+            },
+            new BotData
+            {
+                Name = "Basic bot",
+                ShortDescription = "Simple agent, low level",
+                LongDescription = "Based on simple heuristic and search on depth of 2",
+                Avatar = maxPrestigeBotAvatarSprite,
+                AIClass = typeof(MaxPrestigeBot)
             }
         };
     }
@@ -149,7 +161,7 @@ public class GameSetupPanelController : MonoBehaviour
             }
             catch (Exception e)
             {
-                Debug.LogWarning($"Błąd ładowania DLL: {dll} => {e.Message}");
+                Debug.LogWarning($"BĹ‚Ä…d Ĺ‚adowania DLL: {dll} => {e.Message}");
             }
         }
 
@@ -223,3 +235,4 @@ public class GameSetupPanelController : MonoBehaviour
         canvasGroup.gameObject.SetActive(false);
     }
 }
+
